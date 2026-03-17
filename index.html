@@ -3,7 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Masterclass · Estruturação Comercial de Alta Performance</title>
+<title>Acesse os Bastidores do Modelo Comercial · Branches Performance · 24/03</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1513806236936915');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1513806236936915&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -12,38 +32,153 @@
     --surface: #141414;
     --surface2: #1A1A1A;
     --border: #242424;
-    --text: #F5F5F5;
-    --text-muted: #888;
-    --text-soft: #CCCCCC;
+    --orange: #F5680A;
+    --orange-dim: rgba(245,104,10,0.10);
+    --white: #F5F5F5;
+    --gray: #888888;
+    --gray-light: #CCCCCC;
+    --green: #25D366;
+    --red: #ef4444;
     --font: 'Montserrat', sans-serif;
   }
 
-  html, body {
-    width: 100%; height: 100%;
+  html { scroll-behavior: smooth; }
+
+  body {
     background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: var(--white);
     font-family: var(--font);
-    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
   }
 
+  .wrapper { max-width: 520px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-inner {
+    max-width: 520px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .topbar-dot {
+    width: 7px; height: 7px;
+    background: var(--orange); border-radius: 50%;
+    animation: pulse-dot 2s infinite; flex-shrink: 0;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  .topbar-text {
+    font-size: 11px; font-weight: 700;
+    color: var(--gray-light); letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .topbar-text span { color: var(--orange); }
+
+  /* HERO */
+  .hero {
+    padding: 32px 0 20px; text-align: center;
+    animation: fadeUp 0.5s ease both;
+  }
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
+    from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  @keyframes pulse-ring {
-    0%   { transform: scale(1);   opacity: 0.8; }
-    100% { transform: scale(2.1); opacity: 0; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--orange-dim);
+    border: 1px solid rgba(245,104,10,0.25);
+    border-radius: 100px; padding: 5px 14px;
+    font-size: 10px; font-weight: 700; color: var(--orange);
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px;
   }
-  @keyframes title-in {
-    from { opacity: 0; transform: translateY(20px) scale(0.97); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
+  .hero h1 {
+    font-size: clamp(22px, 5.5vw, 32px);
+    font-weight: 900; line-height: 1.2;
+    letter-spacing: -0.03em; color: var(--white); margin-bottom: 16px;
   }
-  @keyframes line-grow {
-    from { width: 0; opacity: 0; }
-    to   { width: 56px; opacity: 1; }
+  .hero h1 span { color: var(--orange); }
+  .hero-sub {
+    font-size: 14px; color: var(--gray);
+    line-height: 1.75; max-width: 420px;
+    margin: 0 auto 24px; font-weight: 500;
   }
+  .hero-sub strong { color: var(--gray-light); font-weight: 700; }
+
+  .event-info {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .event-item { font-size: 12px; font-weight: 600; color: var(--gray-light); }
+  .event-divider { width: 1px; height: 12px; background: var(--border); }
+
+  /* BOTÃO */
+  .btn-whatsapp {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; max-width: 420px; margin: 0 auto 10px;
+    background: #25D366; color: #fff; border: none; border-radius: 10px;
+    padding: 16px; font-family: var(--font); font-size: 14px; font-weight: 800;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    animation: btn-attention 4s ease-in-out infinite;
+    position: relative; overflow: hidden;
+  }
+  .btn-whatsapp::after {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+    animation: btn-shine 3s linear infinite;
+  }
+  @keyframes btn-shine {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  @keyframes btn-attention {
+    0%, 60%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.3); transform: scale(1); }
+    65%            { box-shadow: 0 4px 30px rgba(37,211,102,0.7); transform: scale(1.015); }
+    70%            { transform: scale(0.995); }
+    75%            { transform: scale(1.01); }
+    80%            { transform: scale(1); box-shadow: 0 4px 20px rgba(37,211,102,0.3); }
+  }
+  .btn-whatsapp:hover  { background: #1ebe5d; transform: translateY(-1px) scale(1.01); }
+  .btn-whatsapp:active { transform: translateY(0) scale(0.99); }
+  .btn-whatsapp svg { flex-shrink: 0; }
+
+  .btn-sub {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray);
+    text-align: center; margin-bottom: 12px; display: block;
+  }
+
+  /* URGENCY */
+  .urgency-note {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 11px; font-weight: 600; color: var(--red); margin-bottom: 32px;
+  }
+  .urgency-dot {
+    width: 6px; height: 6px; background: var(--red); border-radius: 50%;
+    animation: pulse-dot 1.5s infinite; flex-shrink: 0;
+  }
+
+  /* PILLARS */
+  .pillars-section { margin-bottom: 28px; animation: fadeUp 0.5s ease 0.2s both; }
+  .pillars-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gray);
+    text-align: center; margin-bottom: 14px;
+  }
+
   @keyframes card-in {
     from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -52,89 +187,34 @@
     from { opacity: 0; transform: translateX(-8px); }
     to   { opacity: 1; transform: translateX(0); }
   }
+  @keyframes pulse-ring {
+    0%   { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
   @keyframes cursor-blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
   }
 
-  .root {
-    width: 100%;
-    max-width: 560px;
-    padding: 40px 28px 36px;
-    user-select: none;
-  }
-
-  /* ── BIG TITLE ── */
-  .big-title-wrap {
-    text-align: center;
-    margin-bottom: 36px;
-    animation: title-in 0.7s cubic-bezier(0.4,0,0.2,1) both;
-  }
-
-  .eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-  }
-
-  .big-title {
-    font-size: clamp(22px, 4vw, 32px);
-    font-weight: 900;
-    color: var(--text);
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-  }
-
-  .big-title em {
-    font-style: normal;
-    color: #F5680A;
-  }
-
-  .title-line {
-    width: 56px;
-    height: 2px;
-    background: linear-gradient(90deg, #F5680A, #534AB7);
-    border-radius: 2px;
-    margin: 16px auto 0;
-    animation: line-grow 0.6s 0.4s cubic-bezier(0.4,0,0.2,1) both;
-  }
-
-  /* ── PILLARS ── */
   .pillars {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px; margin-bottom: 12px;
   }
-
   .pillar {
-    position: relative;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    padding: 22px 12px 20px;
-    cursor: pointer;
-    text-align: center;
+    position: relative; border-radius: 16px;
+    border: 1px solid var(--border); background: var(--surface);
+    padding: 20px 10px 18px; cursor: pointer; text-align: center;
     transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-    overflow: hidden;
-    animation: card-in 0.5s cubic-bezier(0.4,0,0.2,1) both;
+    overflow: hidden; animation: card-in 0.5s cubic-bezier(0.4,0,0.2,1) both;
   }
-
   .pillar:nth-child(1) { animation-delay: 0.15s; }
   .pillar:nth-child(2) { animation-delay: 0.28s; }
   .pillar:nth-child(3) { animation-delay: 0.41s; }
 
   .pillar-bar {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    border-radius: 16px 16px 0 0;
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 16px 16px 0 0; transform-origin: left;
+    transform: scaleX(0); transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
   }
   .p1 .pillar-bar { background: #F5680A; }
   .p2 .pillar-bar { background: #1D9E75; }
@@ -142,19 +222,13 @@
   .pillar.active .pillar-bar { transform: scaleX(1); }
 
   .pillar::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 16px;
-    opacity: 0;
-    transition: opacity 0.35s;
-    pointer-events: none;
+    content: ''; position: absolute; inset: 0; border-radius: 16px;
+    opacity: 0; transition: opacity 0.35s; pointer-events: none;
   }
   .p1::after { background: radial-gradient(circle at 50% 110%, rgba(245,104,10,0.12) 0%, transparent 60%); }
   .p2::after { background: radial-gradient(circle at 50% 110%, rgba(29,158,117,0.12) 0%, transparent 60%); }
   .p3::after { background: radial-gradient(circle at 50% 110%, rgba(127,119,221,0.12) 0%, transparent 60%); }
   .pillar.active::after { opacity: 1; }
-
   .pillar.active { transform: translateY(-4px); }
   .p1.active { border-color: #F5680A; box-shadow: 0 8px 28px rgba(245,104,10,0.18); }
   .p2.active { border-color: #1D9E75; box-shadow: 0 8px 28px rgba(29,158,117,0.18); }
@@ -162,255 +236,142 @@
   .pillar:not(.active):hover { border-color: #333; transform: translateY(-2px); }
 
   .icon-wrap {
-    width: 50px; height: 50px;
-    border-radius: 14px;
-    margin: 0 auto 14px;
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-    transition: transform 0.25s;
+    width: 46px; height: 46px; border-radius: 12px;
+    margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
+    position: relative; transition: transform 0.25s;
   }
   .pillar.active .icon-wrap { transform: scale(1.1); }
   .p1 .icon-wrap { background: rgba(245,104,10,0.12); }
   .p2 .icon-wrap { background: rgba(29,158,117,0.12); }
   .p3 .icon-wrap { background: rgba(127,119,221,0.12); }
 
-  .ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 14px;
-    opacity: 0;
-  }
+  .ring { position: absolute; inset: 0; border-radius: 12px; opacity: 0; }
   .p1 .ring { border: 2px solid #F5680A; }
   .p2 .ring { border: 2px solid #1D9E75; }
   .p3 .ring { border: 2px solid #7F77DD; }
   .pillar.active .ring { animation: pulse-ring 1.6s ease-out infinite; }
 
-  .pillar-num {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-  }
+  .pillar-num { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--gray); margin-bottom: 8px; }
+  .pillar-name { font-size: 11px; font-weight: 700; color: var(--gray-light); line-height: 1.4; }
 
-  .pillar-name {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text-soft);
-    line-height: 1.4;
-  }
-
-  /* ── DETAIL ── */
   .detail {
-    border-radius: 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid transparent;
-    padding: 24px 22px;
-    transition: border-color 0.3s;
-    position: relative;
-    overflow: hidden;
+    border-radius: 14px; background: var(--surface);
+    border: 1px solid var(--border); border-left: 3px solid transparent;
+    padding: 20px 18px; transition: border-color 0.3s; margin-bottom: 10px;
   }
   .detail.c1 { border-left-color: #F5680A; }
   .detail.c2 { border-left-color: #1D9E75; }
   .detail.c3 { border-left-color: #7F77DD; }
-
   .detail-inner { animation: desc-in 0.32s ease both; }
-
-  .detail-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
+  .detail-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 5px; }
   .c1 .detail-label { color: #F5680A; }
   .c2 .detail-label { color: #1D9E75; }
   .c3 .detail-label { color: #7F77DD; }
-
-  .detail-title {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 10px;
-    letter-spacing: -0.02em;
-  }
-
-  .detail-desc {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.85;
-    font-weight: 500;
-  }
-
+  .detail-title { font-size: 17px; font-weight: 800; color: var(--white); margin-bottom: 8px; letter-spacing: -0.02em; }
+  .detail-desc { font-size: 13px; color: var(--gray); line-height: 1.8; font-weight: 500; }
   .cursor {
-    display: inline-block;
-    width: 2px; height: 13px;
-    margin-left: 1px;
-    vertical-align: middle;
-    border-radius: 1px;
+    display: inline-block; width: 2px; height: 13px;
+    margin-left: 1px; vertical-align: middle; border-radius: 1px;
     animation: cursor-blink 0.9s step-start infinite;
   }
   .c1 .cursor { background: #F5680A; }
   .c2 .cursor { background: #1D9E75; }
   .c3 .cursor { background: #7F77DD; }
 
-  /* ── PROGRESS BAR ── */
-  .auto-bar {
-    height: 2px;
-    background: var(--border);
-    border-radius: 2px;
-    margin-top: 14px;
-    overflow: hidden;
-  }
-  .auto-fill {
-    height: 100%;
-    border-radius: 2px;
-    width: 0%;
-    transition: width linear;
-  }
+  .auto-bar { height: 2px; background: var(--border); border-radius: 2px; margin-bottom: 10px; overflow: hidden; }
+  .auto-fill { height: 100%; border-radius: 2px; width: 0%; transition: width linear; }
   .c1-fill { background: #F5680A; }
   .c2-fill { background: #1D9E75; }
   .c3-fill { background: #7F77DD; }
 
-  /* ── NAV DOTS ── */
-  .nav {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 14px;
-  }
+  .nav { display: flex; justify-content: center; gap: 6px; }
   .nav-dot {
-    height: 6px; width: 6px;
-    border-radius: 3px;
-    background: var(--border);
-    cursor: pointer;
-    transition: width 0.35s cubic-bezier(0.4,0,0.2,1), background 0.3s;
+    height: 6px; width: 6px; border-radius: 3px; background: var(--border);
+    cursor: pointer; transition: width 0.35s cubic-bezier(0.4,0,0.2,1), background 0.3s;
   }
   .nav-dot.active { width: 22px; }
   .nd1.active { background: #F5680A; }
   .nd2.active { background: #1D9E75; }
   .nd3.active { background: #7F77DD; }
-</style>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  /* CREDIBILITY */
+  .credibility { margin-top: 24px; text-align: center; animation: fadeUp 0.5s ease 0.3s both; }
+  .cred-stats { display: flex; justify-content: center; }
+  .cred-item { flex: 1; padding: 13px 8px; border: 1px solid var(--border); background: var(--surface); }
+  .cred-item:first-child { border-radius: 10px 0 0 10px; }
+  .cred-item:last-child  { border-radius: 0 10px 10px 0; border-left: none; }
+  .cred-item:not(:first-child):not(:last-child) { border-left: none; }
+  .cred-value { font-size: 17px; font-weight: 900; color: var(--orange); letter-spacing: -0.03em; line-height: 1; margin-bottom: 3px; }
+  .cred-desc { font-size: 9px; font-weight: 600; color: var(--gray); letter-spacing: 0.02em; text-transform: uppercase; }
+
+  .footer {
+    margin-top: 32px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    text-align: center; font-size: 10px; color: var(--gray); font-weight: 500;
+  }
+</style>
 </head>
 <body>
 
-<div class="root">
-
-  <div class="big-title-wrap">
-    <div class="eyebrow">Masterclass</div>
-    <div class="big-title">Estruturação Comercial<br>de <em>Alta Performance</em></div>
-    <div class="title-line"></div>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-dot"></div>
+    <span class="topbar-text"><span>Terça-feira · 12h</span> · Acessos limitados · 24/03</span>
   </div>
-
-  <div class="pillars">
-    <div class="pillar p1 active" id="p0" onclick="pick(0)">
-      <div class="pillar-bar"></div>
-      <div class="ring"></div>
-      <div class="pillar-num">01</div>
-      <div class="icon-wrap">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5680A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
-      </div>
-      <div class="pillar-name">Canais de aquisição</div>
-    </div>
-    <div class="pillar p2" id="p1" onclick="pick(1)">
-      <div class="pillar-bar"></div>
-      <div class="ring"></div>
-      <div class="pillar-num">02</div>
-      <div class="icon-wrap">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      </div>
-      <div class="pillar-name">Processo comercial</div>
-    </div>
-    <div class="pillar p3" id="p2" onclick="pick(2)">
-      <div class="pillar-bar"></div>
-      <div class="ring"></div>
-      <div class="pillar-num">03</div>
-      <div class="icon-wrap">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      </div>
-      <div class="pillar-name">Construção de oferta</div>
-    </div>
-  </div>
-
-  <div class="detail c1" id="detail"></div>
-
-  <div class="auto-bar"><div class="auto-fill c1-fill" id="auto-fill"></div></div>
-
-  <div class="nav">
-    <div class="nav-dot nd1 active" onclick="pick(0)"></div>
-    <div class="nav-dot nd2" onclick="pick(1)"></div>
-    <div class="nav-dot nd3" onclick="pick(2)"></div>
-  </div>
-
 </div>
 
-<script>
-const DURATION = 4500;
+<div class="wrapper">
 
-const content = [
-  {
-    cls: 'c1', fillCls: 'c1-fill', label: 'Pilar 01',
-    title: 'Canais de aquisição',
-    desc: 'Onde e como os clientes chegam até você. Definir os canais certos gera previsibilidade de entrada de leads — sem desperdiçar verba.'
-  },
-  {
-    cls: 'c2', fillCls: 'c2-fill', label: 'Pilar 02',
-    title: 'Processo comercial',
-    desc: 'O caminho do lead do primeiro contato ao fechamento. Um processo estruturado aumenta conversão sem precisar aumentar o time.'
-  },
-  {
-    cls: 'c3', fillCls: 'c3-fill', label: 'Pilar 03',
-    title: 'Construção de oferta',
-    desc: 'Como você empacota e apresenta o que vende. A oferta certa, no momento certo, transforma interesse em decisão de compra.'
-  }
-];
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">Reunião Online · Gratuito · 24/03</div>
 
-let current = 0;
-let timer;
+    <h1>Acesse os <span>bastidores</span> do modelo comercial que já gerou mais de <span>R$500MM</span> em receita para empresas parceiras</h1>
 
-function startFill(color) {
-  const bar = document.getElementById('auto-fill');
-  bar.className = 'auto-fill ' + color;
-  bar.style.transition = 'none';
-  bar.style.width = '0%';
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    bar.style.transition = `width ${DURATION}ms linear`;
-    bar.style.width = '100%';
-  }));
-}
+    <p class="hero-sub">
+      Canais de aquisição, processo comercial e construção de oferta. <strong>Quem ajusta os três cresce. Quem ignora, estagna.</strong> Vou mostrar ao vivo como aplicar esse modelo no seu negócio.
+    </p>
 
-function render(i) {
-  [0,1,2].forEach(j => document.getElementById('p'+j).classList.toggle('active', j === i));
-  document.querySelectorAll('.nav-dot').forEach((d, j) => d.classList.toggle('active', j === i));
-  const d = content[i];
-  const box = document.getElementById('detail');
-  box.className = 'detail ' + d.cls;
-  box.innerHTML = `
-    <div class="detail-inner">
-      <div class="detail-label">${d.label}</div>
-      <div class="detail-title">${d.title}</div>
-      <div class="detail-desc">${d.desc}<span class="cursor"></span></div>
-    </div>`;
-  startFill(d.fillCls);
-}
+    <div class="event-info">
+      <div class="event-item">📅 Terça-feira (24/03)</div>
+      <div class="event-divider"></div>
+      <div class="event-item">🕛 12h00</div>
+      <div class="event-divider"></div>
+      <div class="event-item">💻 Online</div>
+    </div>
 
-function pick(i) {
-  clearTimeout(timer);
-  current = i;
-  render(i);
-  schedule();
-}
+    <a href="https://chat.whatsapp.com/Iwi10qePQ49G6L6Z9wo7KU"
+       class="btn-whatsapp"
+       id="whatsapp-btn"
+       onclick="fbq('track', 'Lead');">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Entrar no grupo agora
+    </a>
 
-function schedule() {
-  clearTimeout(timer);
-  timer = setTimeout(() => { current = (current + 1) % 3; render(current); schedule(); }, DURATION);
-}
+    <span class="btn-sub">Gratuito · O link da reunião chega pelo grupo</span>
 
-render(0);
-schedule();
-</script>
+    <div class="urgency-note">
+      <div class="urgency-dot"></div>
+      Vagas limitadas — reunião fechada para donos de empresa
+    </div>
+  </div>
+
+
+
+  <!-- CREDIBILIDADE -->
+  <div class="credibility">
+    <div class="cred-stats">
+      <div class="cred-item"><div class="cred-value">+70</div><div class="cred-desc">Empresas</div></div>
+      <div class="cred-item"><div class="cred-value">R$500M</div><div class="cred-desc">Em negócios</div></div>
+      <div class="cred-item"><div class="cred-value">5 anos</div><div class="cred-desc">De operação</div></div>
+    </div>
+  </div>
+
+  <div class="footer">© 2026 Branches Performance · Todos os direitos reservados</div>
+</div>
+
+
 </body>
 </html>
