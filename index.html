@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masterclass · Estruturação Comercial de Alta Performance</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0C0C0C;
+    --surface: #141414;
+    --surface2: #1A1A1A;
+    --border: #242424;
+    --text: #F5F5F5;
+    --text-muted: #888;
+    --text-soft: #CCCCCC;
+    --font: 'Montserrat', sans-serif;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font);
+    overflow: hidden;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-ring {
+    0%   { transform: scale(1);   opacity: 0.8; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes title-in {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes line-grow {
+    from { width: 0; opacity: 0; }
+    to   { width: 56px; opacity: 1; }
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes desc-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .root {
+    width: 100%;
+    max-width: 560px;
+    padding: 40px 28px 36px;
+    user-select: none;
+  }
+
+  /* ── BIG TITLE ── */
+  .big-title-wrap {
+    text-align: center;
+    margin-bottom: 36px;
+    animation: title-in 0.7s cubic-bezier(0.4,0,0.2,1) both;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .big-title {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .big-title em {
+    font-style: normal;
+    color: #F5680A;
+  }
+
+  .title-line {
+    width: 56px;
+    height: 2px;
+    background: linear-gradient(90deg, #F5680A, #534AB7);
+    border-radius: 2px;
+    margin: 16px auto 0;
+    animation: line-grow 0.6s 0.4s cubic-bezier(0.4,0,0.2,1) both;
+  }
+
+  /* ── PILLARS ── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .pillar {
+    position: relative;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 22px 12px 20px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+    animation: card-in 0.5s cubic-bezier(0.4,0,0.2,1) both;
+  }
+
+  .pillar:nth-child(1) { animation-delay: 0.15s; }
+  .pillar:nth-child(2) { animation-delay: 0.28s; }
+  .pillar:nth-child(3) { animation-delay: 0.41s; }
+
+  .pillar-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+  .p1 .pillar-bar { background: #F5680A; }
+  .p2 .pillar-bar { background: #1D9E75; }
+  .p3 .pillar-bar { background: #7F77DD; }
+  .pillar.active .pillar-bar { transform: scaleX(1); }
+
+  .pillar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  .p1::after { background: radial-gradient(circle at 50% 110%, rgba(245,104,10,0.12) 0%, transparent 60%); }
+  .p2::after { background: radial-gradient(circle at 50% 110%, rgba(29,158,117,0.12) 0%, transparent 60%); }
+  .p3::after { background: radial-gradient(circle at 50% 110%, rgba(127,119,221,0.12) 0%, transparent 60%); }
+  .pillar.active::after { opacity: 1; }
+
+  .pillar.active { transform: translateY(-4px); }
+  .p1.active { border-color: #F5680A; box-shadow: 0 8px 28px rgba(245,104,10,0.18); }
+  .p2.active { border-color: #1D9E75; box-shadow: 0 8px 28px rgba(29,158,117,0.18); }
+  .p3.active { border-color: #7F77DD; box-shadow: 0 8px 28px rgba(127,119,221,0.18); }
+  .pillar:not(.active):hover { border-color: #333; transform: translateY(-2px); }
+
+  .icon-wrap {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    transition: transform 0.25s;
+  }
+  .pillar.active .icon-wrap { transform: scale(1.1); }
+  .p1 .icon-wrap { background: rgba(245,104,10,0.12); }
+  .p2 .icon-wrap { background: rgba(29,158,117,0.12); }
+  .p3 .icon-wrap { background: rgba(127,119,221,0.12); }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    opacity: 0;
+  }
+  .p1 .ring { border: 2px solid #F5680A; }
+  .p2 .ring { border: 2px solid #1D9E75; }
+  .p3 .ring { border: 2px solid #7F77DD; }
+  .pillar.active .ring { animation: pulse-ring 1.6s ease-out infinite; }
+
+  .pillar-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .pillar-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-soft);
+    line-height: 1.4;
+  }
+
+  /* ── DETAIL ── */
+  .detail {
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid transparent;
+    padding: 24px 22px;
+    transition: border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .detail.c1 { border-left-color: #F5680A; }
+  .detail.c2 { border-left-color: #1D9E75; }
+  .detail.c3 { border-left-color: #7F77DD; }
+
+  .detail-inner { animation: desc-in 0.32s ease both; }
+
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .c1 .detail-label { color: #F5680A; }
+  .c2 .detail-label { color: #1D9E75; }
+  .c3 .detail-label { color: #7F77DD; }
+
+  .detail-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .detail-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    font-weight: 500;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 2px; height: 13px;
+    margin-left: 1px;
+    vertical-align: middle;
+    border-radius: 1px;
+    animation: cursor-blink 0.9s step-start infinite;
+  }
+  .c1 .cursor { background: #F5680A; }
+  .c2 .cursor { background: #1D9E75; }
+  .c3 .cursor { background: #7F77DD; }
+
+  /* ── PROGRESS BAR ── */
+  .auto-bar {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 14px;
+    overflow: hidden;
+  }
+  .auto-fill {
+    height: 100%;
+    border-radius: 2px;
+    width: 0%;
+    transition: width linear;
+  }
+  .c1-fill { background: #F5680A; }
+  .c2-fill { background: #1D9E75; }
+  .c3-fill { background: #7F77DD; }
+
+  /* ── NAV DOTS ── */
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .nav-dot {
+    height: 6px; width: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    cursor: pointer;
+    transition: width 0.35s cubic-bezier(0.4,0,0.2,1), background 0.3s;
+  }
+  .nav-dot.active { width: 22px; }
+  .nd1.active { background: #F5680A; }
+  .nd2.active { background: #1D9E75; }
+  .nd3.active { background: #7F77DD; }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="root">
+
+  <div class="big-title-wrap">
+    <div class="eyebrow">Masterclass</div>
+    <div class="big-title">Estruturação Comercial<br>de <em>Alta Performance</em></div>
+    <div class="title-line"></div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar p1 active" id="p0" onclick="pick(0)">
+      <div class="pillar-bar"></div>
+      <div class="ring"></div>
+      <div class="pillar-num">01</div>
+      <div class="icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5680A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+      </div>
+      <div class="pillar-name">Canais de aquisição</div>
+    </div>
+    <div class="pillar p2" id="p1" onclick="pick(1)">
+      <div class="pillar-bar"></div>
+      <div class="ring"></div>
+      <div class="pillar-num">02</div>
+      <div class="icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="pillar-name">Processo comercial</div>
+    </div>
+    <div class="pillar p3" id="p2" onclick="pick(2)">
+      <div class="pillar-bar"></div>
+      <div class="ring"></div>
+      <div class="pillar-num">03</div>
+      <div class="icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="pillar-name">Construção de oferta</div>
+    </div>
+  </div>
+
+  <div class="detail c1" id="detail"></div>
+
+  <div class="auto-bar"><div class="auto-fill c1-fill" id="auto-fill"></div></div>
+
+  <div class="nav">
+    <div class="nav-dot nd1 active" onclick="pick(0)"></div>
+    <div class="nav-dot nd2" onclick="pick(1)"></div>
+    <div class="nav-dot nd3" onclick="pick(2)"></div>
+  </div>
+
+</div>
+
+<script>
+const DURATION = 4500;
+
+const content = [
+  {
+    cls: 'c1', fillCls: 'c1-fill', label: 'Pilar 01',
+    title: 'Canais de aquisição',
+    desc: 'Onde e como os clientes chegam até você. Definir os canais certos gera previsibilidade de entrada de leads — sem desperdiçar verba.'
+  },
+  {
+    cls: 'c2', fillCls: 'c2-fill', label: 'Pilar 02',
+    title: 'Processo comercial',
+    desc: 'O caminho do lead do primeiro contato ao fechamento. Um processo estruturado aumenta conversão sem precisar aumentar o time.'
+  },
+  {
+    cls: 'c3', fillCls: 'c3-fill', label: 'Pilar 03',
+    title: 'Construção de oferta',
+    desc: 'Como você empacota e apresenta o que vende. A oferta certa, no momento certo, transforma interesse em decisão de compra.'
+  }
+];
+
+let current = 0;
+let timer;
+
+function startFill(color) {
+  const bar = document.getElementById('auto-fill');
+  bar.className = 'auto-fill ' + color;
+  bar.style.transition = 'none';
+  bar.style.width = '0%';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bar.style.transition = `width ${DURATION}ms linear`;
+    bar.style.width = '100%';
+  }));
+}
+
+function render(i) {
+  [0,1,2].forEach(j => document.getElementById('p'+j).classList.toggle('active', j === i));
+  document.querySelectorAll('.nav-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+  const d = content[i];
+  const box = document.getElementById('detail');
+  box.className = 'detail ' + d.cls;
+  box.innerHTML = `
+    <div class="detail-inner">
+      <div class="detail-label">${d.label}</div>
+      <div class="detail-title">${d.title}</div>
+      <div class="detail-desc">${d.desc}<span class="cursor"></span></div>
+    </div>`;
+  startFill(d.fillCls);
+}
+
+function pick(i) {
+  clearTimeout(timer);
+  current = i;
+  render(i);
+  schedule();
+}
+
+function schedule() {
+  clearTimeout(timer);
+  timer = setTimeout(() => { current = (current + 1) % 3; render(current); schedule(); }, DURATION);
+}
+
+render(0);
+schedule();
+</script>
+</body>
+</html>
